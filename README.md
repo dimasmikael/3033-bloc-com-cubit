@@ -17,6 +17,7 @@ App Flutter de bilheteria de cinema: lista filmes obtidos por HTTP, mostra detal
 
 - Catálogo de filmes em grade, carregado de um JSON remoto
 - Filtro por gênero, com aviso quando não há filmes
+- Tema que muda de cor conforme o gênero escolhido ou o filme aberto
 - Estados de carregamento, sucesso e erro tratados na interface
 - Tela do filme com classificação indicativa, duração, sinopse e horários
 - Resumo do pedido com a sessão escolhida
@@ -30,6 +31,8 @@ flowchart LR
     S -->|HTTP GET| J[(movies.json)]
     C -->|emit| E["HomeInitial · HomeLoading · HomeSuccess · HomeError"]
     E --> UI
+    UI -->|changeTheme| T[ThemeCubit]
+    T -->|ThemeData| A[MaterialApp]
 ```
 
 A tela não faz requisições: ela chama o `HomeCubit` e se reconstrói conforme o estado emitido.
@@ -37,7 +40,7 @@ A tela não faz requisições: ela chama o `HomeCubit` e se reconstrói conforme
 ```
 lib/
 ├── components/    # widgets reutilizáveis (cards, filtro, checkout)
-├── logic/cubit/   # HomeCubit e seus estados
+├── logic/cubit/   # HomeCubit, seus estados e ThemeCubit
 ├── models/        # Movie
 ├── screens/       # Home, MovieScreen, Checkout
 ├── services/      # acesso HTTP
@@ -69,7 +72,7 @@ flutter analyze
 flutter test
 ```
 
-Os testes cobrem a conversão de JSON para `Movie` e os estados do `HomeCubit` (sucesso, erro e respostas fora de ordem).
+Os testes cobrem a conversão de JSON para `Movie`, os estados do `HomeCubit` (sucesso, erro e respostas fora de ordem) e a troca de cor do `ThemeCubit`.
 
 ## 🗺️ Próximos passos
 
