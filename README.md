@@ -22,7 +22,7 @@ Este curso é indicado para pessoas desenvolvedoras que desejam aprender uma for
 - Conhecimentos básicos de Flutter e Dart 
 - Android Studio ou VS Code (com plugins do Flutter e Dart instalados)
 - Conhecimento de gerenciamento de estados com Provider
-- É importante ter o Flutter na versão 3.7.9
+- Flutter 3.47.7 (versão usada no CI; o curso original usa a 3.7.9)
 
 Com este curso, você não só aprenderá a implementar o BLoC com Cubit em projetos Flutter, mas também melhorará sua compreensão de gerenciamento de estados em geral. Comece agora e aprimore seus conhecimentos de Flutter!
 
@@ -37,4 +37,4 @@ Aqui vem um passo a passo para abrir e rodar o projeto.
 
 ## 📚 Mais informações do curso
 
-Gostou do projeto e quer conhecer mais? Você pode [acessar o curso](link) que desenvolve o projeto desde o começo!
+Projeto desenvolvido no curso "Flutter: aplicando BLoC com Cubit", da [Alura](https://www.alura.com.br). Repositório original: [alura-cursos/3033-bloc-com-cubit](https://github.com/alura-cursos/3033-bloc-com-cubit).
