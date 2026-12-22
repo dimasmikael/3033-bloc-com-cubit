@@ -1,5 +1,7 @@
 import 'package:bilheteria_panucci/logic/cubit/home_cubit.dart';
+import 'package:bilheteria_panucci/logic/cubit/theme_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class GenreFilter extends StatefulWidget {
   const GenreFilter({Key? key, required this.homeCubit}) : super(key: key);
@@ -43,6 +45,8 @@ class _GenreFilterState extends State<GenreFilter> {
                 value == 'Todos'
                     ? widget.homeCubit.getMovies()
                     : widget.homeCubit.getMoviesByGenre(value);
+
+                context.read<ThemeCubit>().changeTheme(value);
 
                 setState(() {
                   dropdownValue = value;

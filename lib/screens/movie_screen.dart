@@ -25,6 +25,15 @@ class MovieScreen extends StatelessWidget {
                   classification: movie.classification,
                   duration: movie.duration,
                 ),
+                const SafeArea(
+                  child: Padding(
+                    padding: EdgeInsets.all(8.0),
+                    child: CircleAvatar(
+                      backgroundColor: Colors.black54,
+                      child: BackButton(color: Colors.white),
+                    ),
+                  ),
+                ),
               ],
             ),
           ),

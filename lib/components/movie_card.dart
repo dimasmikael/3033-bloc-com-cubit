@@ -1,4 +1,6 @@
+import 'package:bilheteria_panucci/logic/cubit/theme_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:bilheteria_panucci/screens/movie_screen.dart';
 
 import '../models/movie.dart';
@@ -16,13 +18,19 @@ class MovieCard extends StatelessWidget {
               clipBehavior: Clip.hardEdge,
               child: SizedBox.expand(
                 child: InkWell(
-                    onTap: () {
-                      Navigator.push(
+                    onTap: () async {
+                      // Usa a cor do filme e volta à do filtro ao sair.
+                      final themeCubit = context.read<ThemeCubit>();
+                      final previousTheme = themeCubit.state;
+                      themeCubit.changeTheme(movie.genre);
+
+                      await Navigator.push(
                         context,
                         MaterialPageRoute(
                           builder: (context) => MovieScreen(movie: movie),
                         ),
                       );
+                      themeCubit.restoreTheme(previousTheme);
                     },
                     child: movie.imageURI != null
                         ? Ink(

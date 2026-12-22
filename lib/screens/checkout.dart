@@ -23,9 +23,15 @@ class Checkout extends StatelessWidget {
             children: <Widget>[
               const Padding(
                 padding: EdgeInsets.only(bottom: 8.0),
-                child: Text(
-                  "Pedido",
-                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
+                child: Row(
+                  children: <Widget>[
+                    BackButton(),
+                    Text(
+                      "Pedido",
+                      style:
+                          TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
+                    ),
+                  ],
                 ),
               ),
               OrderDetails(movie: movie, session: session),
