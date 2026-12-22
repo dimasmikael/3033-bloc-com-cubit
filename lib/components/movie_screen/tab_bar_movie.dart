@@ -61,7 +61,7 @@ class _MovieDetail extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.only(top: 8.0),
           child: Text(
-            sinopse ?? 'Sinopse Indispobível.',
+            sinopse ?? 'Sinopse Indisponível.',
           ),
         ),
       ],

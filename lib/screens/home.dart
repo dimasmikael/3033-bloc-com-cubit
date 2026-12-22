@@ -21,6 +21,12 @@ class _HomeState extends State<Home> {
   }
 
   @override
+  void dispose() {
+    homeCubit.close();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
@@ -44,23 +50,8 @@ class _HomeState extends State<Home> {
                       );
                     } else if (state is HomeSuccess) {
                       if (state.movies.isEmpty) {
-                        return const SliverFillRemaining(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: <Widget>[
-                              Icon(
-                                Icons.not_interested,
-                                size: 30.0,
-                              ),
-                              SizedBox(
-                                height: 16.00,
-                              ),
-                              Text(
-                                "Não existem filmes com esse gênero",
-                              ),
-                            ],
-                          ),
-                        );
+                        return const _Message(
+                            'Não existem filmes com esse gênero');
                       } else {
                         return SliverGrid.builder(
                           gridDelegate:
@@ -76,22 +67,7 @@ class _HomeState extends State<Home> {
                         );
                       }
                     } else if (state is HomeError) {
-                      return SliverFillRemaining(
-                          child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: <Widget>[
-                            const Icon(
-                              Icons.not_interested,
-                              size: 30.0,
-                            ),
-                            const SizedBox(
-                              height: 16.00,
-                            ),
-                            Text(
-                              state.error,
-                              style: Theme.of(context).textTheme.displayMedium,
-                            ),
-                          ]));
+                      return _Message(state.error);
                     }
 
                     return SliverToBoxAdapter(
@@ -101,6 +77,25 @@ class _HomeState extends State<Home> {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _Message extends StatelessWidget {
+  const _Message(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return SliverFillRemaining(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: <Widget>[
+          const Icon(Icons.not_interested, size: 30.0),
+          const SizedBox(height: 16.0),
+          Text(text, textAlign: TextAlign.center),
+        ],
       ),
     );
   }

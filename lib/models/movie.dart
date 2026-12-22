@@ -9,13 +9,14 @@ class Movie {
       required this.genre,
       required this.imageURI,
       required this.sessions});
-  String name;
-  Classification classification;
-  String duration;
-  String sinopse;
-  String genre;
-  String? imageURI;
-  List<String>? sessions;
+
+  final String name;
+  final Classification classification;
+  final String duration;
+  final String sinopse;
+  final String genre;
+  final String? imageURI;
+  final List<String>? sessions;
 
   Movie.fromJson(Map<String, dynamic> json)
       : name = json['name'].toString(),
@@ -25,14 +26,8 @@ class Movie {
         duration = json['duration'].toString(),
         sinopse = json['sinopse'].toString(),
         genre = json['genre'].toString(),
-        imageURI = json['imageURI'].toString() {
-    if (json['sessions'] != null) {
-      final v = json['sessions'];
-      final arr0 = <String>[];
-      v.forEach((v) {
-        arr0.add(v.toString());
-      });
-      sessions = arr0;
-    }
-  }
+        imageURI = json['imageURI'] as String?,
+        sessions = (json['sessions'] as List?)
+            ?.map((session) => session.toString())
+            .toList();
 }
