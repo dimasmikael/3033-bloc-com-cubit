@@ -9,13 +9,14 @@ App Flutter de bilheteria de cinema: lista filmes obtidos por HTTP, mostra detal
 
 ## 📱 Telas
 
-| Catálogo | Detalhes e sessões | Pedido |
-|:---:|:---:|:---:|
-| <img src="docs/screenshots/home.png" width="250" alt="Grade de filmes"> | <img src="docs/screenshots/detalhes.png" width="250" alt="Detalhes do filme e horários"> | <img src="docs/screenshots/pedido.png" width="250" alt="Resumo do pedido"> |
+| Catálogo | Filtro por gênero | Detalhes e sessões | Pedido |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/home.png" width="200" alt="Grade de filmes"> | <img src="docs/screenshots/filtro.png" width="200" alt="Filmes filtrados por Terror"> | <img src="docs/screenshots/detalhes.png" width="200" alt="Detalhes do filme e horários"> | <img src="docs/screenshots/pedido.png" width="200" alt="Resumo do pedido"> |
 
 ## ✨ Funcionalidades
 
 - Catálogo de filmes em grade, carregado de um JSON remoto
+- Filtro por gênero, com aviso quando não há filmes
 - Estados de carregamento, sucesso e erro tratados na interface
 - Tela do filme com classificação indicativa, duração, sinopse e horários
 - Resumo do pedido com a sessão escolhida
@@ -24,8 +25,8 @@ App Flutter de bilheteria de cinema: lista filmes obtidos por HTTP, mostra detal
 
 ```mermaid
 flowchart LR
-    UI["Home (BlocBuilder)"] -->|getMovies| C[HomeCubit]
-    C -->|fetchMovies| S[HomeService]
+    UI["Home (BlocBuilder)"] -->|getMovies / getMoviesByGenre| C[HomeCubit]
+    C -->|fetchMovies / fetchMoviesByGenre| S[HomeService]
     S -->|HTTP GET| J[(movies.json)]
     C -->|emit| E["HomeInitial · HomeLoading · HomeSuccess · HomeError"]
     E --> UI
@@ -68,13 +69,11 @@ flutter analyze
 flutter test
 ```
 
-Hoje os testes cobrem a conversão de JSON para o modelo `Movie`.
+Os testes cobrem a conversão de JSON para `Movie` e os estados do `HomeCubit` (sucesso, erro e respostas fora de ordem).
 
 ## 🗺️ Próximos passos
 
-- [ ] Aplicar o filtro de gênero à lista (o seletor ainda não filtra)
 - [ ] Implementar a ação do botão "Pedir" e calcular o total (hoje é fixo)
-- [ ] Testar os estados do `HomeCubit` com `bloc_test`
 - [ ] Atualizar as dependências para as versões principais mais recentes
 
 ## 🎓 Créditos
