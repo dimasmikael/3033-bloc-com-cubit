@@ -17,6 +17,7 @@ class BilheteriaPanucci extends StatelessWidget {
       create: (context) => ThemeCubit(),
       child: BlocBuilder<ThemeCubit, ThemeData>(
         builder: (context, state) => MaterialApp(
+          debugShowCheckedModeBanner: false,
           title: 'Bilheteria Panucci',
           theme: state,
           home: const Home(),
