@@ -1,9 +1,12 @@
 # 🎬 Bilheteria Panucci
 
 [![CI](https://github.com/dimasmikael/3033-bloc-com-cubit/actions/workflows/ci.yml/badge.svg)](https://github.com/dimasmikael/3033-bloc-com-cubit/actions/workflows/ci.yml)
+[![Segurança](https://github.com/dimasmikael/3033-bloc-com-cubit/actions/workflows/seguranca.yml/badge.svg)](https://github.com/dimasmikael/3033-bloc-com-cubit/actions/workflows/seguranca.yml)
 ![Flutter](https://img.shields.io/badge/Flutter-3.47.7-02569B?logo=flutter&logoColor=white)
 ![Dart](https://img.shields.io/badge/Dart-3.13-0175C2?logo=dart&logoColor=white)
 ![Estado](https://img.shields.io/badge/estado-BLoC%2FCubit-6f42c1)
+
+> **Projeto de curso** (Alura, *Flutter: aplicando BLoC com Cubit*), usado aqui para praticar estado com Cubit e um pipeline de segurança. Veja os [créditos](#-créditos).
 
 App Flutter de bilheteria de cinema: lista filmes obtidos por HTTP, mostra detalhes e sessões e monta o resumo do pedido. O foco é o **gerenciamento de estado com Cubit**, separando interface, lógica e acesso a dados.
 
@@ -73,6 +76,19 @@ flutter test
 ```
 
 Os testes cobrem a conversão de JSON para `Movie`, os estados do `HomeCubit` (sucesso, erro e respostas fora de ordem) e a troca de cor do `ThemeCubit`.
+
+## 🔒 Pipeline de segurança
+
+Roda a cada push, pull request e uma vez por semana ([workflow](.github/workflows/seguranca.yml)).
+
+| Checagem | O que procura | Ferramenta |
+|---|---|---|
+| Segredos | Senha ou chave no código e no histórico | gitleaks |
+| Dependências (SCA) | Biblioteca com falha conhecida | OSV-Scanner |
+| Inventário (SBOM) | Lista de componentes do app | CycloneDX |
+| Workflows (SAST) | Padrões inseguros no próprio pipeline | CodeQL |
+
+As actions são fixadas por hash, cada job pede só a permissão de que precisa, o lockfile é congelado no CI e o Dependabot acompanha pacotes e actions.
 
 ## 🗺️ Próximos passos
 
